@@ -26,6 +26,6 @@ it("keeps personal credentials out of the client and denies broad data access", 
   expect(role.match(/can\w+\s*:\s*true/g)).toEqual(["canReadAllRecords: true"]);
   expect(role).toMatch(/opportunity.universalIdentifier,\s+canReadAllRecords: true/);
   expect(role).toContain("canReadAllRecords: false");
-  expect(client).toContain('fields: "id,umamiCampaign"');
+  expect(client).toContain('fields: "id,umamiCampaign,umamiDistinctId"');
   expect(route).toContain("isAuthRequired: true");
 });

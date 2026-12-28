@@ -1,4 +1,4 @@
-import { fail, getBody, obj } from "./common";
+import { fail, getBody, obj, optionalFilter } from "./common";
 const count = (n: unknown) =>
   typeof n === "number" && Number.isSafeInteger(n) && n >= 0 ? n : fail();
 export const report = async (body: unknown) => {
@@ -20,11 +20,13 @@ export const report = async (body: unknown) => {
       !/^[A-Z]{3}$/u.test(currency)
     )
       return fail();
+    const distinctId = optionalFilter(obj(body).distinctId);
     const endAt = Date.now();
     const range = new URLSearchParams({
       startAt: String(endAt - days * 86400000),
       endAt: String(endAt),
     });
+    if (distinctId) range.set("distinctId", distinctId);
     if (campaign) range.set("utmCampaign", campaign);
     const signal = AbortSignal.timeout(12000);
     const get = async (path: string, extra: string) =>
@@ -50,7 +52,7 @@ export const report = async (body: unknown) => {
       })
       .filter((row) => row.name !== "");
     const value = revenue === null ? null : obj(revenue);
-    const total = value?.count === 0 ? 0 : value?.sum;
+    const total = value?.count === 0 && value.sum === null ? 0 : value?.sum;
     const amount =
       typeof total === "number" || (typeof total === "string" && /^-?\d+(\.\d+)?$/u.test(total))
         ? Number(total)
@@ -62,6 +64,7 @@ export const report = async (body: unknown) => {
         currency,
         campaigns,
         endAt,
+        visitorFiltered: !!distinctId,
         visitors: count(s.visitors),
         visits: count(s.visits),
         pageviews: count(s.pageviews),

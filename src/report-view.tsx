@@ -11,7 +11,7 @@ const money = (n: number, currency: string) =>
 const loadDeal = (dealId: string) =>
   new RestApiClient()
     .get<unknown>("/rest/opportunities/" + dealId, {
-      query: { fields: "id,umamiCampaign", depth: 0 },
+      query: { fields: "id,umamiCampaign,umamiDistinctId", depth: 0 },
     })
     .then((raw) => readDeal(raw, dealId));
 export const DealWidget = () => {
@@ -23,7 +23,7 @@ export const DealWidget = () => {
 };
 export const ReportView = ({ dealId }: { dealId?: string }) => {
   const theme = useTheme();
-  const [form, setForm] = useState({ campaign: "", currency: "RUB", days: 30 });
+  const [form, setForm] = useState({ distinctId: "", campaign: "", currency: "RUB", days: 30 });
   const [response, setResponse] = useState<Reply>();
   const [loading, setLoading] = useState(false);
   const busy = useRef(false);
@@ -57,8 +57,8 @@ export const ReportView = ({ dealId }: { dealId?: string }) => {
     return (
       <div>
         <p role="alert">
-          Заполните Umami UTM Campaign в сделке. Используйте буквы, цифры, точку, дефис или
-          подчёркивание.
+          Проверьте Distinct ID и заполните Umami UTM Campaign в сделке. Используйте буквы, цифры,
+          точку, дефис или подчёркивание.
         </p>
         <MainButton onClick={() => reload((v) => v + 1)}>Повторить</MainButton>
       </div>
@@ -71,7 +71,7 @@ export const ReportView = ({ dealId }: { dealId?: string }) => {
     try {
       if (dealId) {
         const live = await loadDeal(dealId);
-        if (live.campaign !== form.campaign) {
+        if (live.distinctId !== form.distinctId || live.campaign !== form.campaign) {
           setResponse({
             error: "Данные сделки изменились. Нажмите «Перечитать сделку» и проверьте значения.",
           });
@@ -124,7 +124,11 @@ export const ReportView = ({ dealId }: { dealId?: string }) => {
         </div>
         {dealId && (
           <div>
-            <p>Итоги всей кампании из сделки. Выручка кампании может включать другие сделки.</p>
+            <p>
+              {form.distinctId
+                ? "Фильтр по посетителю и кампании. У посетителя могут быть другие сделки."
+                : "Итоги всей кампании из сделки. Выручка кампании может включать другие сделки."}
+            </p>
             <MainButton disabled={loading} onClick={() => reload((v) => v + 1)}>
               Перечитать сделку
             </MainButton>
@@ -169,6 +173,7 @@ export const ReportView = ({ dealId }: { dealId?: string }) => {
               }}
             >
               <strong>
+                {r.visitorFiltered ? "Посетитель · " : ""}
                 {r.campaign || "Все кампании"} · {r.days} дн.
               </strong>
               <div style={line}>

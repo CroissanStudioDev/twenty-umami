@@ -65,3 +65,21 @@ it("fails closed on broken stats", async () => {
   expect(r.error).toBeTruthy();
   expect(JSON.stringify(r)).not.toContain("private-fixture");
 });
+
+it("preserves refund-only totals", async () => {
+  traffic().mockResolvedValueOnce(Response.json({ count: 0, sum: "-100.50" }));
+  expect((await report(input)).result?.revenue).toBe(-100.5);
+});
+it("filters all requests by anonymous visitor and omits the ID from output", async () => {
+  const distinctId = "00000000-0000-4000-8000-000000000003";
+  traffic().mockResolvedValueOnce(Response.json({ count: 1, sum: 15 }));
+  const response = await report({ ...input, distinctId });
+  expect(response.result?.visitorFiltered).toBe(true);
+  expect(JSON.stringify(response)).not.toContain(distinctId);
+  for (const [url] of mock.mock.calls)
+    expect(new URL(String(url)).searchParams.get("distinctId")).toBe(distinctId);
+});
+it("rejects personal data as a visitor filter", async () => {
+  expect((await report({ ...input, distinctId: "user@example.invalid" })).error).toBeTruthy();
+  expect(mock).not.toHaveBeenCalled();
+});

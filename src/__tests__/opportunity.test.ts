@@ -4,6 +4,7 @@ const record = (values: object) => ({ data: { opportunity: { id: "current", ...v
 const fields = { umamiCampaign: "winter_demo" };
 it("extracts only report fields", () =>
   expect(readDeal(record({ ...fields, name: "private" }), "current")).toEqual({
+    distinctId: "",
     campaign: "winter_demo",
   }));
 it("rejects stale deal IDs", () => expect(() => readDeal(record(fields), "previous")).toThrow());
@@ -16,3 +17,5 @@ it.each([
 ])("rejects invalid metadata %j", (patch) =>
   expect(() => readDeal(record({ ...fields, ...patch }), "current")).toThrow(),
 );
+it("rejects malformed optional filters instead of broadening the report", () =>
+  expect(() => readDeal(record({ ...fields, umamiDistinctId: "bad" }), "current")).toThrow());

@@ -1,6 +1,6 @@
 {
   "name": "twenty-umami",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "engines": {
     "node": "^24.5.0 || ^26.5.1",
@@ -47,6 +47,5 @@
   "description": "Explore traffic, campaigns and recorded revenue inside Twenty.",
   "repository": "https://github.com/CroissanStudioDev/twenty-umami",
   "author": "Croissan Studio",
-  "type": "module",
-  "private": true
+  "type": "module"
 }
