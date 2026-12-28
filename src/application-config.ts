@@ -8,6 +8,10 @@ import {
 
 export default defineApplication({
   universalIdentifier: APPLICATION_UNIVERSAL_IDENTIFIER,
+  author: "Croissan Studio",
+  logo: "public/logo.svg",
+  galleryImages: ["public/report.png"],
+  websiteUrl: "https://github.com/CroissanStudioDev/twenty-umami",
   displayName: APP_DISPLAY_NAME,
   description: APP_DESCRIPTION,
   applicationVariables: {

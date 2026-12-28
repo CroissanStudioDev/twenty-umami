@@ -1,6 +1,6 @@
 {
   "name": "twenty-umami",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "engines": {
     "node": "^24.5.0 || ^26.5.1",
@@ -36,6 +36,7 @@
     "oxlint": "^0.16.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "sharp": "^0.35.6",
     "twenty": "2.75.0",
     "twenty-client-sdk": "2.75.0",
     "twenty-sdk": "2.75.0",
