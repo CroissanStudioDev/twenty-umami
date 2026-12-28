@@ -1,0 +1,51 @@
+{
+  "name": "twenty-umami",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": "^24.5.0 || ^26.5.1",
+    "npm": "please-use-yarn",
+    "yarn": ">=4.0.2",
+    "twenty": ">=2.75.0"
+  },
+  "keywords": [
+    "twenty-app",
+    "umami",
+    "crm"
+  ],
+  "packageManager": "yarn@4.18.1",
+  "frontComponentSharedDependencies": [
+    "react",
+    "react-dom/client"
+  ],
+  "scripts": {
+    "twenty": "twenty",
+    "lint": "oxlint -c .oxlintrc.json .",
+    "lint:fix": "oxlint --fix -c .oxlintrc.json .",
+    "typecheck": "tsgo --noEmit -p tsconfig.spec.json",
+    "test": "vitest run --config vitest.unit.config.ts",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "build": "twenty app build",
+    "check": "yarn lint && yarn typecheck && yarn test && yarn build",
+    "test:watch": "vitest --config vitest.unit.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.2",
+    "@types/react": "^19.0.0",
+    "@typescript/native-preview": "^7.0.0-dev.20260116.1",
+    "oxlint": "^0.16.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "twenty": "2.75.0",
+    "twenty-client-sdk": "2.75.0",
+    "twenty-sdk": "2.75.0",
+    "twenty-ui": "2.75.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "description": "Explore traffic, campaigns and recorded revenue inside Twenty.",
+  "repository": "https://github.com/CroissanStudioDev/twenty-umami",
+  "author": "Croissan Studio",
+  "type": "module",
+  "private": true
+}
